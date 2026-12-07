@@ -40,3 +40,22 @@ Tests: 1. Input: Name="MehmetHan", Age=5 (Boundary age < 6), Day="weekend", Stud
   3. Input: Name="Emir", Age=26, Day="weekday", Student="yes" -> Result: "Emir: 200.00 TRY (Standard)"
   
   Why does the order of the rules matter: The order of rules matters because if a broader rule (like Student) comes before a more specific or higher-discount rule (like Child), a 10-year-old student would get the smaller Student discount (30%) instead of the correct Child discount (40%). The system stops evaluation at the first matching rule.
+
+
+
+
+
+
+
+
+
+  ## Week 08
+
+- **AI Tool Used:** Gemini
+- **Prompt Used:** Translated the Week 08 Campus Cafe Order Desk assignment instructions into structured Turkish steps and generated a modular reference solution using classes, file handling, and input validation.
+- **What did you change?** I reviewed the string alignment in `MenuItem.__str__` and `Order.receipt` to match the exact spacing in the assignment example, and verified edge cases such as missing files and invalid menu lines.
+- **Tests:**
+  1. **Discount Boundary Test (300 TRY):** Ordered 1 x Toast (90.00 TRY) + 3 x Americano (210.00 TRY) = Subtotal 300.00 TRY -> Applied 30.00 TRY (10%) discount, Final Total: 270.00 TRY. Ordered 1 x Toast (90.00 TRY) + 1 x Cheesecake (110.00 TRY) + 1 x Latte (85.00 TRY) = 285.00 TRY -> Discount: 0.00 TRY.
+  2. **Invalid Menu Line Test:** Added `Z99|Juice|drink|10|5` to `data/menu.txt` -> Program printed `Skipped line 7: Z99|Juice|drink|10|5` and loaded the remaining 6 valid items without crashing.
+  3. **Persistence Across Runs:** Ran the program twice; in the second run, `menu` displayed updated stock values and `history` / `report` included orders from both sessions.
+- **Why three files?** `cafe.py` defines the core data models (`MenuItem` and `Order`) and business rules, `storage.py` isolates all text file reading and writing operations, and `main.py` handles user interaction and menu flow. Separating the code into three files makes it easier to read, test, and update individual rules (such as storage paths or discount logic) without breaking the rest of the program.
